@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>aown-pipeline status</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="/static/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="glass-card">
+        <h1>aown-pipeline</h1>
+        <p><span>Status:</span> <strong>ok</strong></p>
+        <p><span>Version:</span> <code id="version">{{ data.version }}</code></p>
+        <p><span>Host:</span> <code>{{ data.host }}</code></p>
+        <p><span>Uptime (s):</span> <code id="uptime">{{ data.uptime_seconds }}</code></p>
+      </div>
+    </div>
+
+    <script>
+      // Live update every 3 seconds without reload
+      async function refresh() {
+        try {
+          const res = await fetch("/api/status");
+          const json = await res.json();
+          document.getElementById("version").textContent = json.version;
+          document.getElementById("uptime").textContent = json.uptime_seconds;
+        } catch (e) { /* ignore */ }
+      }
+      setInterval(refresh, 3000);
+    </script>
+  </body>
+</html>
